@@ -1,0 +1,44 @@
+version: 2
+
+builds:
+- main: ./cmd/gotris
+  binary: gotris
+  env:
+    - CGO_ENABLED=0
+  goos:
+    - linux
+    - android
+    - darwin
+    - windows
+  goarch:
+    - amd64
+    - arm64
+  ignore:
+    - goos: android
+      goarch: amd64
+
+dockers_v2:
+  - images:
+      - "ghcr.io/eggplants/gotris"
+    tags:
+      - "{{ .Version }}"
+      - "{{ if not .Prerelease }}latest{{ end }}"
+    platforms:
+      - linux/amd64
+      - linux/arm64
+    labels:
+      "org.opencontainers.image.source": "{{ .GitURL }}"
+      "org.opencontainers.image.version": "{{ .Version }}"
+      "org.opencontainers.image.revision": "{{ .FullCommit }}"
+      "org.opencontainers.image.created": "{{ .Date }}"
+      "org.opencontainers.image.licenses": "MIT"
+    annotations:
+      "org.opencontainers.image.source": "{{ .GitURL }}"
+      "org.opencontainers.image.description": "A falling-block puzzle game for the terminal, written in Go"
+      "org.opencontainers.image.licenses": "MIT"
+
+checksum:
+  name_template: "checksums.txt"
+
+docker_digest:
+  name_template: "digests.txt"
