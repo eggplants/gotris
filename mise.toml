@@ -1,11 +1,14 @@
 [tools]
-"aqua:azu/dockerfile-pin" = "latest" # [skip ci]
-claude = "latest" # [skip ci]
+"aqua:azu/dockerfile-pin" = "1.7.0" # [skip ci]
+claude = "2.1.354" # [skip ci]
 go = "1.27"
-goreleaser = "latest"
-pinact = "latest" # [skip ci]
-ttyd = "latest" # [skip ci]
-vhs = "latest"
+goreleaser = "2.20.6"
+node = "26.15.1" # [skip ci]
+# https://github.com/yarnpkg/berry/issues/7182
+"npm:renovate" = { version = "45.47.1", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] } # [skip ci]
+pinact = "5.0.2" # [skip ci]
+ttyd = "1.7.7" # [skip ci]
+vhs = "2.0.1"
 
 [tasks.pre-commit]
 depends = ["ci"]
@@ -46,3 +49,13 @@ run = [
   "ffmpeg -v error -y -i demo.gif -filter_complex '[0:v]split[a][b];[a]palettegen=max_colors=32:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle' demo.min.gif",
   "mv demo.min.gif demo.gif",
 ]
+
+[tasks.renovate-validate]
+description = "Validate .github/renovate.json"
+run = "renovate-config-validator --strict"
+env = { RENOVATE_X_IGNORE_RE2 = "true" }
+
+[tasks.renovate-dry-run]
+description = "Report what Renovate would raise, changing nothing"
+run = "renovate --platform=local --report-type=logging"
+env = { RENOVATE_X_IGNORE_RE2 = "true" }
